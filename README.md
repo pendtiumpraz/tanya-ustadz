@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tanya Ustadz - Blitar Mengaji
 
-## Getting Started
+Platform tanya jawab seputar agama Islam dengan ustadz terpercaya untuk komunitas Blitar Mengaji.
 
-First, run the development server:
+## Fitur Utama
 
+### Untuk Penanya (User)
+- **Pertanyaan Anonim**: Dapat bertanya tanpa login
+- **Pertanyaan Terdaftar**: Login untuk menyimpan riwayat pertanyaan
+- **Privasi Fleksibel**: Pilih pertanyaan publik atau privat
+- **Rate Limiting**: 1 pertanyaan per hari untuk user terdaftar
+- **Kategori Pertanyaan**: Pertanyaan terorganisir berdasarkan kategori
+
+### Untuk Ustadz
+- **Dashboard Khusus**: Melihat pertanyaan yang belum terjawab
+- **Jawaban Terstruktur**: Dapat menambahkan referensi (ayat, hadits, link)
+- **Kategori Spesialisasi**: Menjawab pertanyaan sesuai keahlian
+
+### Untuk Super Admin
+- **Manajemen Ustadz**: Tambah dan kelola akun ustadz
+- **Manajemen Kategori**: Tambah kategori pertanyaan
+- **Statistik Lengkap**: Monitor aktivitas platform
+- **Kontrol Penuh**: Lihat semua data penanya dan pertanyaan
+
+## Teknologi
+
+- **Framework**: Next.js 15 dengan App Router
+- **Database**: PostgreSQL dengan Prisma ORM
+- **Authentication**: NextAuth.js
+- **Styling**: Tailwind CSS
+- **Language**: TypeScript
+
+## Instalasi
+
+1. Clone repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/pendtiumpraz/tanya-ustadz.git
+cd tanya-ustadz
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Setup database
+```bash
+# Buat file .env dan sesuaikan DATABASE_URL
+cp .env.example .env
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Generate Prisma client
+npx prisma generate
 
-## Learn More
+# Run migrations
+npx prisma migrate dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+4. Setup environment variables
+```env
+DATABASE_URL="postgresql://user:password@localhost:5432/tanya_ustadz"
+NEXTAUTH_SECRET="your-secret-key"
+NEXTAUTH_URL="http://localhost:3000"
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+5. Run development server
+```bash
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Struktur Database
 
-## Deploy on Vercel
+- **User**: Menyimpan data pengguna (user, ustadz, superadmin)
+- **Category**: Kategori pertanyaan
+- **Question**: Pertanyaan dari penanya
+- **Answer**: Jawaban dari ustadz
+- **RateLimit**: Pembatasan pertanyaan harian
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Akun Default
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Untuk testing, buat akun superadmin manual dengan:
+1. Register user biasa
+2. Update role di database menjadi SUPERADMIN
+
+## Keamanan
+
+- Password di-hash dengan bcrypt
+- Session management dengan NextAuth.js
+- Role-based access control
+- Rate limiting untuk mencegah spam
+
+## UI/UX
+
+- **Responsive Design**: Optimal di semua device
+- **Large Components**: UI besar dan mudah dibaca
+- **Clean Interface**: Fokus pada kemudahan penggunaan
+- **Instant Feedback**: Loading states dan error handling
+
+## Kontributor
+
+- Email: pendtiumpraz@gmail.com
+- GitHub: @pendtiumpraz
+
+## License
+
+Private - Hanya untuk komunitas Blitar Mengaji
